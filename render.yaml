@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: crypto-alert-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      - key: ALERT_THRESHOLD
+        value: "40"
+      - key: CHECK_INTERVAL
+        value: "300"
+      - key: MIN_VOLUME_USD
+        value: "50000"
